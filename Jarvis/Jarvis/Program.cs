@@ -1,2 +1,19 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿using Jarvis;
+
+CommandProcessor processor = new CommandProcessor();
+
+Console.WriteLine("Jarvis listo. Escribí 'salir' para terminar.");
+
+while (true)
+{
+    Console.Write("> ");
+    string? input = Console.ReadLine();
+
+    if (input == null || input.Trim().ToLower() == "salir")
+    {
+        break;
+    }
+
+    string response = processor.Process(input);
+    Console.WriteLine(response);
+}
