@@ -2,9 +2,17 @@
 
 public class CommandProcessor
 {
+    private readonly TimeProvider _timeProvider;
+
+    public CommandProcessor(TimeProvider timeProvider)
+    {
+        _timeProvider = timeProvider;
+    }
+
     public string Process(string input)
     {
         string command = input.Trim().ToLower();
+        DateTimeOffset now = _timeProvider.GetLocalNow();
 
         switch (command)
         {
@@ -15,10 +23,10 @@ public class CommandProcessor
                 return "Comandos disponibles: hola, ayuda, fecha, hora, salir.";
 
             case "fecha":
-                return "Hoy es " + DateTime.Now.ToString("dddd d 'de' MMMM 'de' yyyy");
+                return "Hoy es " + now.ToString("dddd d 'de' MMMM 'de' yyyy");
 
             case "hora":
-                return "Son las " + DateTime.Now.ToString("HH:mm");
+                return "Son las " + now.ToString("HH:mm");
 
             default:
                 return "No entendí ese comando. Escribí 'ayuda' para ver qué puedo hacer.";

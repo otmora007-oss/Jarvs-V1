@@ -1,6 +1,6 @@
 ﻿using Jarvis;
 
-CommandProcessor processor = new CommandProcessor();
+CommandProcessor processor = new CommandProcessor(TimeProvider.System);
 
 Console.WriteLine("Jarvis listo. Escribí 'salir' para terminar.");
 
